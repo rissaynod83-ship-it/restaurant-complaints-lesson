@@ -12,9 +12,10 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,236,.95);bord
 .hero{background:linear-gradient(135deg,#0B3D2E,#14532D);color:#fff;border-radius:28px;padding:clamp(24px,6vw,52px)}.hero .lead{color:#DDEEE2}
 .pill{display:inline-block;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700;margin:8px 4px 0 0}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.goal{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18px}.goal p{color:#5B6B62;font-size:14px;line-height:1.5;margin-top:6px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:16px;font-family:inherit}
-.done{background:#e8f7e8;padding:10px;border-radius:10px;margin:8px 0}
+.goal,.card{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18px}.goal p,.card p{color:#5B6B62;font-size:15px;line-height:1.55;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:16px;font-family:inherit;cursor:pointer}
+.done{background:#e8f7e8;padding:10px;border-radius:10px;margin:8px 0}.q{font-weight:800;margin:20px 0 6px}
+.word{font-size:20px;font-weight:800}.ex{font-style:italic}
 </style></head><body>
 <header><div class="logo">Boston <span>English</span> Center</div><div class="badge">A2 Advanced · Unit 4</div></header>
 <div class="progress"><i id="bar"></i></div><main>
@@ -27,10 +28,30 @@ let step=0;const dlg=document.getElementById('dlg'),opts=document.getElementById
 [...lines].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(t===lines[step]){b.remove();const p=document.createElement('p');p.className='done';p.textContent=t;dlg.appendChild(p);step++;document.getElementById('msg1').textContent=step===lines.length?'🎉 Well done! Dialogue complete.':step+' / '+lines.length}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};opts.appendChild(b)});
 </script>
 <section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Watch the video. What are the customers complaining about?</p><div style="position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube.com/embed/xrjELw1ZKe8" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div></section>
-<section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Coming next.</p></section>
-<section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Coming next.</p></section>
-<section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><p class="lead">Coming next.</p></section>
-<section class="slide"><p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Choose the correct answer.</p><div id="quiz"></div><p id="qmsg" style="font-weight:800;margin-top:14px"></p></section>
+<script>
+const qs=[["Why do customers complain in a restaurant?",["The food is cold or late","The music is too quiet","The chairs are new"],0],["What should a waiter say first?",["Calm down!","I'm very sorry about that.","It's not my fault."],1],["What can the waiter offer?",["A new dish","A free holiday","Nothing"],0],["How should you complain?",["Shout loudly","Politely and calmly","Say nothing and leave angry"],1]];
+let score=0,answered=0;const quiz=document.getElementById('quiz');
+qs.forEach((q,i)=>{const p=document.createElement('p');p.className='q';p.textContent=(i+1)+'. '+q[0];quiz.appendChild(p);q[1].forEach((a,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=()=>{if(b.disabled)return;[...quiz.querySelectorAll('button')].forEach(x=>{if(x.dataset.q==i)x.disabled=true});b.dataset.q=i;answered++;if(j===q[2]){b.style.background='#c8f2c8';score++}else b.style.background='#ffc9c9';document.getElementById('qmsg').textContent='Score: '+score+' / '+qs.length};b.dataset.q=i;quiz.appendChild(b)})});
+</script>
+<section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Tap a card to see an example.</p><div class="goals" id="vocab"></div></section>
+<script>
+const words=[["bill","🧾","The paper that shows how much you pay.","Excuse me, can we have the bill, please?"],["chef","👨‍🍳","The person who cooks in a restaurant.","The chef is cooking your new dish now."],["dish","🍽️","Food prepared in a special way.","This dish is cold. Can you heat it?"],["undercooked","🥩","Not cooked enough.","My chicken is undercooked."],["patience","⏳","Waiting calmly.","Thank you for your patience."],["complain","🗣️","To say you are not happy about something.","I want to complain about the soup."]];
+const vb=document.getElementById('vocab');words.forEach(w=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="word">'+w[1]+' '+w[0]+'</div><p>'+w[2]+'</p><p class="ex" style="display:none">“'+w[3]+'”</p>';d.onclick=()=>{const e=d.querySelector('.ex');e.style.display=e.style.display==='none'?'block':'none'};vb.appendChild(d)});
+</script>
+<section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><div class="goals">
+<div class="card"><b>🙏 Apologise</b><p>I'm very sorry about that.<br>I apologise for the delay.<br>Sorry, that's our mistake.</p></div>
+<div class="card"><b>✅ Accept an apology</b><p>That's okay.<br>No problem.<br>Thank you, I appreciate it.</p></div>
+<div class="card"><b>❌ Refuse politely</b><p>I'm sorry, but that's not good enough.<br>I understand, but I still need a new dish.</p></div>
+<div class="card"><b>🗣️ Complain politely</b><p>Excuse me, my food is cold.<br>I'm afraid there's a problem with my dish.<br>Could you help me, please?</p></div>
+</div></section>
+<section class="slide"><p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Tap the words in the correct order.</p><div id="unj"></div><p id="umsg" style="font-weight:800;margin-top:12px"></p></section>
+<script>
+const sents=[["Excuse","me,","my","soup","is","cold."],["I","am","very","sorry","about","that."],["Can","we","have","the","bill,","please?"],["Thank","you","for","your","patience."]];
+let si=0,wi=0;const unj=document.getElementById('unj'),umsg=document.getElementById('umsg');
+function showSent(){unj.innerHTML='';wi=0;const out=document.createElement('p');out.className='done';out.id='out';out.textContent='…';unj.appendChild(out);[...sents[si]].sort(()=>Math.random()-.5).forEach(w=>{const b=document.createElement('button');b.className='opt';b.style.display='inline-block';b.style.width='auto';b.style.margin='4px';b.textContent=w;b.onclick=()=>{if(w===sents[si][wi]){b.remove();wi++;out.textContent=sents[si].slice(0,wi).join(' ');if(wi===sents[si].length){si++;if(si<sents.length){umsg.textContent='✅ Correct! Next sentence…';setTimeout(showSent,900)}else umsg.textContent='🎉 Well done! All sentences complete.'}}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};unj.appendChild(b)})}
+showSent();
+</script>
 </main>
 <nav><button class="btn btn-ghost" id="prev">← Back</button><div class="dots" id="dots"></div><button class="btn btn-primary" id="next">Next →</button></nav>
 <script>
