@@ -1,77 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restaurant Complaints | Boston English Center</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--green:#0B3D2E;--green2:#14532D;--mint:#DFF3E4;--cream:#FFF8EC;--orange:#FF7A45;--ink:#14201B;--muted:#5B6B62;--card:#fff;--line:#E3E8E1;--good:#1E9E5A;--bad:#E5484D}
-body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
-header{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:800;letter-spacing:.02em}.logo span{color:#8FE3B0}
-.badge{background:rgba(255,255,255,.14);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.progress{height:6px;background:#E7DFCE}.progress i{display:block;height:100%;background:var(--orange);width:14.28%;transition:width .4s ease}
-main{max-width:980px;margin:0 auto;padding:22px 16px 110px}
-.slide{display:none;animation:fade .45s ease}.slide.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
-h1,h2{font-family:Fraunces,serif;line-height:1.05;margin:8px 0 12px}
-h1{font-size:clamp(38px,8vw,72px)}h2{font-size:clamp(30px,6vw,48px)}
-.lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:680px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(11,61,46,.07);margin-top:16px}
-.btn{border:0;cursor:pointer;border-radius:999px;padding:13px 20px;font-weight:800;font-family:inherit}
-.btn-primary{background:var(--orange);color:#fff}.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.dots{display:flex;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#D8D2C2;border:0;cursor:pointer;padding:0}.dot.on{background:var(--green);transform:scale(1.25)}
-.hero{background:radial-gradient(circle at 85% 15%,#FFD9A8,transparent 34%),linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:28px;padding:clamp(24px,6vw,52px);overflow:hidden}
-.hero .lead{color:#DDEEE2}.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:700;margin:4px 4px 0 0}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Complaints | Boston English Center</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;background:#FFF8EC;color:#14201B}
+header{position:sticky;top:0;background:#0B3D2E;color:#fff;padding:14px 18px;display:flex;justify-content:space-between}.logo{font-weight:800}.logo span{color:#8FE3B0}.badge{background:rgba(255,255,255,.14);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.progress{height:6px;background:#E7DFCE}.progress i{display:block;height:100%;background:#FF7A45;transition:.4s}
+main{max-width:980px;margin:auto;padding:22px 16px 110px}.slide{display:none}.slide.active{display:block}
+.eyebrow{color:#FF7A45;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+h1,h2{font-family:Fraunces,serif;line-height:1.05;margin:8px 0 12px}h1{font-size:clamp(38px,8vw,72px)}h2{font-size:clamp(30px,6vw,48px)}
+.lead{color:#5B6B62;font-size:17px;line-height:1.6}.btn{border:0;cursor:pointer;border-radius:99px;padding:13px 20px;font-weight:800;font-family:inherit}
+.btn-primary{background:#FF7A45;color:#fff}.btn-ghost{background:#fff;border:1px solid #E3E8E1}.btn:disabled{opacity:.4}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,236,.95);border-top:1px solid #E3E8E1;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#D8D2C2;border:0;padding:0}.dot.on{background:#0B3D2E;transform:scale(1.25)}
+.hero{background:linear-gradient(135deg,#0B3D2E,#14532D);color:#fff;border-radius:28px;padding:clamp(24px,6vw,52px)}.hero .lead{color:#DDEEE2}
+.pill{display:inline-block;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700;margin:8px 4px 0 0}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.goal{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}.goal b{display:block;margin-bottom:6px}.goal p{color:var(--muted);line-height:1.5;font-size:14px}
-@media(max-width:560px){.badge{display:none}nav .btn{padding:12px 15px}}
-</style>
-</head>
-<body>
+.goal{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18px}.goal p{color:#5B6B62;font-size:14px;line-height:1.5;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:16px;font-family:inherit}
+.done{background:#e8f7e8;padding:10px;border-radius:10px;margin:8px 0}
+</style></head><body>
 <header><div class="logo">Boston <span>English</span> Center</div><div class="badge">A2 Advanced · Unit 4</div></header>
-<div class="progress"><i id="bar"></i></div>
-<main>
-<section class="slide active">
-  <div class="hero">
-    <p class="eyebrow">Unit 4 · Common Complaints</p>
-    <h1>Restaurant<br>Complaints</h1>
-    <p class="lead">Learn how to complain politely, apologise professionally, and solve a problem at a restaurant, in clear, confident English.</p>
-    <div><span class="pill">Lesson 2</span><span class="pill">A2 Advanced</span><span class="pill">7 slides</span></div>
-  </div>
-  <div class="goals">
-    <div class="goal"><b>🗣️ Speak</b><p>Complain about cold, late, or undercooked food.</p></div>
-    <div class="goal"><b>🙏 Apologise</b><p>Apologise, accept, and refuse an apology politely.</p></div>
-    <div class="goal"><b>🧾 Vocabulary</b><p>Use words like bill, chef, dish, and patience.</p></div>
-  </div>
-</section>
-<section class="slide"><p class="eyebrow">Practice 1</p><h2>Neighbour complaints</h2><p class="lead">Coming next.</p></section>
+<div class="progress"><i id="bar"></i></div><main>
+<section class="slide active"><div class="hero"><p class="eyebrow">Unit 4 · Common Complaints</p><h1>Restaurant<br>Complaints</h1><p class="lead">Learn how to complain politely, apologise professionally, and solve a problem at a restaurant.</p><div><span class="pill">Lesson 2</span><span class="pill">A2 Advanced</span><span class="pill">7 slides</span></div></div>
+<div class="goals"><div class="goal"><b>🗣️ Speak</b><p>Complain about cold, late, or undercooked food.</p></div><div class="goal"><b>🙏 Apologise</b><p>Apologise, accept, and refuse an apology politely.</p></div><div class="goal"><b>🧾 Vocabulary</b><p>Use words like bill, chef, dish, and patience.</p></div></div></section>
+<section class="slide"><p class="eyebrow">Practice 1</p><h2>Neighbour complaints</h2><p class="lead">Tap the sentences in the correct order.</p><div id="dlg"></div><div id="opts"></div><p id="msg1" style="font-weight:700"></p></section>
+<script>
+const lines=["Wilson: Hi Simge, can I talk to you about something?","Simge: Of course, Wilson. What's wrong?","Wilson: Your washing machine is very loud at night. I can't sleep.","Simge: Oh no, I'm so sorry! I didn't know.","Wilson: It's okay, but could you use it earlier in the evening?","Simge: Yes, of course. I'll wash my clothes before 8 pm.","Wilson: Thank you. I really appreciate it.","Simge: No problem. Thanks for telling me politely."];
+let step=0;const dlg=document.getElementById('dlg'),opts=document.getElementById('opts');
+[...lines].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(t===lines[step]){b.remove();const p=document.createElement('p');p.className='done';p.textContent=t;dlg.appendChild(p);step++;document.getElementById('msg1').textContent=step===lines.length?'🎉 Well done! Dialogue complete.':step+' / '+lines.length}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};opts.appendChild(b)});
+</script>
 <section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Coming next.</p></section>
 </main>
-<nav>
-  <button class="btn btn-ghost" id="prev">← Back</button>
-  <div class="dots" id="dots"></div>
-  <button class="btn btn-primary" id="next">Next →</button>
-</nav>
+<nav><button class="btn btn-ghost" id="prev">← Back</button><div class="dots" id="dots"></div><button class="btn btn-primary" id="next">Next →</button></nav>
 <script>
-const slides=[...document.querySelectorAll('.slide')];let cur=0;
-const dots=document.getElementById('dots');
+const slides=[...document.querySelectorAll('.slide')];let cur=0;const dots=document.getElementById('dots');
 slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>go(i);dots.appendChild(d)});
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';document.getElementById('prev').disabled=cur===0;document.getElementById('next').textContent=cur===slides.length-1?'Finish ✓':'Next →';window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-go(0);
-</script>
-</body>
-</html>
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});go(0);
+</script></body></html>
