@@ -47,4 +47,31 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,236,.94);back
   </div>
   <div class="goals">
     <div class="goal"><b>🗣️ Speak</b><p>Complain about cold, late, or undercooked food.</p></div>
-   
+    <div class="goal"><b>🙏 Apologise</b><p>Apologise, accept, and refuse an apology politely.</p></div>
+    <div class="goal"><b>🧾 Vocabulary</b><p>Use words like bill, chef, dish, and patience.</p></div>
+  </div>
+</section>
+<section class="slide"><p class="eyebrow">Practice 1</p><h2>Neighbour complaints</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Coming next.</p></section>
+</main>
+<nav>
+  <button class="btn btn-ghost" id="prev">← Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn btn-primary" id="next">Next →</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';document.getElementById('prev').disabled=cur===0;document.getElementById('next').textContent=cur===slides.length-1?'Finish ✓':'Next →';window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(0);
+</script>
+</body>
+</html>
