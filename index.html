@@ -61,3 +61,14 @@ function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});go(0);
 </script></body></html>
+</script><script>
+const seen=new Set();document.querySelectorAll('.card').forEach(c=>{const t=c.innerText.trim();if(seen.has(t))c.remove();else seen.add(t)});
+const st=document.createElement('style');st.textContent='body.dark{background:#0F1713;color:#EDF3EE}body.dark .card,body.dark .goal,body.dark .opt{background:#1B2820;color:#EDF3EE;border-color:#2E4236}body.dark .lead,body.dark .card p,body.dark .goal p{color:#A9BDB0}body.dark nav{background:rgba(15,23,19,.96);border-color:#2E4236}body.dark .btn-ghost{background:#1B2820;color:#EDF3EE;border-color:#2E4236}body.dark .done{background:#1E3A28;color:#CFF5DA}@media(max-width:600px){main{padding:16px 12px 100px}.badge{display:none}nav{padding:10px}}@media(min-width:1200px){main{max-width:1100px}}';document.head.appendChild(st);
+const bar2=document.querySelector('header');const wrap=document.createElement('div');wrap.style.display='flex';wrap.style.gap='8px';
+const dm=document.createElement('button');dm.textContent='🌙';dm.className='btn btn-ghost';dm.style.padding='6px 12px';
+const fs=document.createElement('button');fs.textContent='⛶';fs.className='btn btn-ghost';fs.style.padding='6px 12px';
+wrap.append(dm,fs);bar2.appendChild(wrap);
+if(localStorage.theme==='dark'){document.body.classList.add('dark');dm.textContent='☀️'}
+dm.onclick=()=>{const on=document.body.classList.toggle('dark');dm.textContent=on?'☀️':'🌙';localStorage.theme=on?'dark':'light'};
+fs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
+</script></body></html>
