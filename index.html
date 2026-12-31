@@ -26,7 +26,7 @@ const lines=["Wilson: Hi Simge, can I talk to you about something?","Simge: Of c
 let step=0;const dlg=document.getElementById('dlg'),opts=document.getElementById('opts');
 [...lines].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(t===lines[step]){b.remove();const p=document.createElement('p');p.className='done';p.textContent=t;dlg.appendChild(p);step++;document.getElementById('msg1').textContent=step===lines.length?'🎉 Well done! Dialogue complete.':step+' / '+lines.length}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};opts.appendChild(b)});
 </script>
-<section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Coming next.</p></section>
+<section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Watch the video. What are the customers complaining about?</p><div style="position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube.com/embed/xrjELw1ZKe8" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div></section>
 <section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Coming next.</p></section>
 <section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><p class="lead">Coming next.</p></section>
