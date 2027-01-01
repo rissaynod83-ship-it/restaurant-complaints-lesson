@@ -72,3 +72,22 @@ if(localStorage.theme==='dark'){document.body.classList.add('dark');dm.textConte
 dm.onclick=()=>{const on=document.body.classList.toggle('dark');dm.textContent=on?'☀️':'🌙';localStorage.theme=on?'dark':'light'};
 fs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
 </script></body></html>
+<script>
+const S=document.querySelectorAll('.slide');
+const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)};
+const spk=t=>'<button class="btn btn-ghost" onclick="say(\''+t.replace(/'/g,"\\'")+'\')">🔊</button>';
+// Practice 1: Match up
+S[1].innerHTML='<p class="eyebrow">Practice 1</p><h2>Match up</h2><p class="lead">Match the complaint to the correct response.</p><div id="m1"></div><p id="mm" style="font-weight:800"></p>';
+const pairs=[["My soup is cold.","I'm sorry. I'll heat it up for you."],["The chicken is undercooked.","I apologise. I'll bring you a new dish."],["We have been waiting for 30 minutes.","I'm very sorry about the delay."],["This is not what I ordered.","Sorry about that. I'll change it right away."],["The bill is wrong.","Let me check it for you."]];
+let sel=null,done1=0;const m1=document.getElementById('m1');
+pairs.forEach(p=>{const b=document.createElement('button');b.className='opt';b.textContent=p[0];b.onclick=()=>{sel=p;document.getElementById('mm').textContent='Now choose the response 👇'};m1.appendChild(b)});
+[...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement('button');b.className='opt';b.textContent='↳ '+p[1];b.onclick=()=>{if(sel&&sel[1]===p[1]){b.style.background='#c8f2c8';b.disabled=true;done1++;sel=null;document.getElementById('mm').textContent=done1===5?'🎉 Well done! All matched.':done1+' / 5'}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='',600)}};m1.appendChild(b)});
+// Video transcript
+const tr=document.createElement('div');tr.innerHTML='<h3 style="margin:20px 0 10px">Transcript</h3>'+["Customer: Excuse me. Could I tell you something about my food?","Waiter: Of course. What's the problem?","Customer: My chicken pasta is cold and the chicken looks a little undercooked.","Waiter: I'm very sorry about that. That shouldn't happen. Let me take it back to the kitchen.","Customer: Thank you.","Waiter: Would you like the same dish again or something different?","Customer: The same dish is fine, but please make sure it's cooked well.","Waiter: No problem. I'll tell the chef. Thank you for your patience.","Customer: Thanks for helping.","Waiter: While you wait, can I offer you a free drink? Maybe a soft drink or some water?","Customer: A glass of water would be great. Thank you.","Waiter: Of course. I'll bring that right away.","Waiter: Here is your new chicken pasta. Could you check if it's okay now?","Customer: Yes, it's hot and tastes good now.","Waiter: Wonderful. We also removed it from your bill.","Customer: Oh, thank you very much.","Waiter: You're welcome. Enjoy the rest of your meal."].map(t=>'<p style="margin:8px 0;line-height:1.6">'+t+'</p>').join('');S[2].appendChild(tr);
+// Video quiz
+S[3].innerHTML='<p class="eyebrow">Check</p><h2>Questions</h2><p class="lead">Answer the questions about the video.</p><div id="qz"></div><p id="qm" style="font-weight:800"></p>';
+const qs=[["Why does the customer complain?",["The pasta is too spicy","The chicken pasta is cold and undercooked","The waiter is rude"],1],["What does the waiter offer while the customer waits?",["A free dessert","A free drink","A new table"],1],["What does the restaurant remove from the bill?",["The drinks","The chicken pasta","Everything"],1],["How does the customer feel at the end?",["Angry","Happy and satisfied","Still hungry"],1]];
+let sc=0;qs.forEach((q,i)=>{const d=document.getElementById('qz');d.innerHTML+='<p class="q">'+(i+1)+'. '+q[0]+'</p>';q[1].forEach((a,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=()=>{if(j===q[2]){b.style.background='#c8f2c8';sc++}else b.style.background='#ffc9c9';b.disabled=true;document.getElementById('qm').textContent='Score: '+sc+' / 4'};d.appendChild(b)})});
+// Vocabulary: 10 words, image + audio
+S[4].innerHTML='<p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Tap 🔊 to listen.</p><div class="goals" id="vc"></div>';
+[["customer","🧑","A person who buys food or services"],["waiter","
