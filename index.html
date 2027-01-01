@@ -1,100 +1,36 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Complaints | Boston English Center</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;background:#FFF8EC;color:#14201B}
-header{position:sticky;top:0;background:#0B3D2E;color:#fff;padding:14px 18px;display:flex;justify-content:space-between}.logo{font-weight:800}.logo span{color:#8FE3B0}.badge{background:rgba(255,255,255,.14);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Complaints | Boston English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#FFF8EC;color:#14201B}
+body.dark{background:#0F1713;color:#EDF3EE}
+header{position:sticky;top:0;background:#0B3D2E;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:5}
+.logo{font-weight:800}.logo span{color:#8FE3B0}
+.badge{background:rgba(255,255,255,.14);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .progress{height:6px;background:#E7DFCE}.progress i{display:block;height:100%;background:#FF7A45;transition:.4s}
-main{max-width:980px;margin:auto;padding:22px 16px 110px}.slide{display:none}.slide.active{display:block}
+main{max-width:980px;margin:auto;padding:22px 16px 110px}
+.slide{display:none}.slide.active{display:block}
 .eyebrow{color:#FF7A45;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
-h1,h2{font-family:Fraunces,serif;line-height:1.05;margin:8px 0 12px}h1{font-size:clamp(38px,8vw,72px)}h2{font-size:clamp(30px,6vw,48px)}
-.lead{color:#5B6B62;font-size:17px;line-height:1.6}.btn{border:0;cursor:pointer;border-radius:99px;padding:13px 20px;font-weight:800;font-family:inherit}
-.btn-primary{background:#FF7A45;color:#fff}.btn-ghost{background:#fff;border:1px solid #E3E8E1}.btn:disabled{opacity:.4}
+h1,h2{font-family:Fraunces,serif;line-height:1.05;margin:8px 0 12px}
+h1{font-size:clamp(38px,8vw,72px)}h2{font-size:clamp(30px,6vw,48px)}
+.lead{color:#5B6B62;font-size:17px;line-height:1.6}
+body.dark .lead{color:#A9BDB0}
+.btn{border:0;cursor:pointer;border-radius:99px;padding:13px 20px;font-weight:800;font-family:inherit}
+.btn-primary{background:#FF7A45;color:#fff}
+.btn-ghost{background:#fff;border:1px solid #E3E8E1;color:#14201B}
+.btn:disabled{opacity:.4}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,236,.95);border-top:1px solid #E3E8E1;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.dots{display:flex;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#D8D2C2;border:0;padding:0}.dot.on{background:#0B3D2E;transform:scale(1.25)}
-.hero{background:linear-gradient(135deg,#0B3D2E,#14532D);color:#fff;border-radius:28px;padding:clamp(24px,6vw,52px)}.hero .lead{color:#DDEEE2}
+body.dark nav{background:rgba(15,23,19,.96);border-color:#2E4236}
+.dots{display:flex;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:#D8D2C2;border:0;padding:0}
+.dot.on{background:#0B3D2E;transform:scale(1.25)}
+.hero{background:linear-gradient(135deg,#0B3D2E,#14532D);color:#fff;border-radius:28px;padding:clamp(24px,6vw,52px)}
+.hero .lead{color:#DDEEE2}
 .pill{display:inline-block;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700;margin:8px 4px 0 0}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.goal,.card{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18px}.goal p,.card p{color:#5B6B62;font-size:15px;line-height:1.55;margin-top:6px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:16px;font-family:inherit;cursor:pointer}
-.done{background:#e8f7e8;padding:10px;border-radius:10px;margin:8px 0}.q{font-weight:800;margin:20px 0 6px}
-.word{font-size:20px;font-weight:800}.ex{font-style:italic}
-</style></head><body>
-<header><div class="logo">Boston <span>English</span> Center</div><div class="badge">A2 Advanced · Unit 4</div></header>
-<div class="progress"><i id="bar"></i></div><main>
-<section class="slide active"><div class="hero"><p class="eyebrow">Unit 4 · Common Complaints</p><h1>Restaurant<br>Complaints</h1><p class="lead">Learn how to complain politely, apologise professionally, and solve a problem at a restaurant.</p><div><span class="pill">Lesson 2</span><span class="pill">A2 Advanced</span><span class="pill">7 slides</span></div></div>
-<div class="goals"><div class="goal"><b>🗣️ Speak</b><p>Complain about cold, late, or undercooked food.</p></div><div class="goal"><b>🙏 Apologise</b><p>Apologise, accept, and refuse an apology politely.</p></div><div class="goal"><b>🧾 Vocabulary</b><p>Use words like bill, chef, dish, and patience.</p></div></div></section>
-<section class="slide"><p class="eyebrow">Practice 1</p><h2>Neighbour complaints</h2><p class="lead">Tap the sentences in the correct order.</p><div id="dlg"></div><div id="opts"></div><p id="msg1" style="font-weight:700"></p></section>
-<script>
-const lines=["Wilson: Hi Simge, can I talk to you about something?","Simge: Of course, Wilson. What's wrong?","Wilson: Your washing machine is very loud at night. I can't sleep.","Simge: Oh no, I'm so sorry! I didn't know.","Wilson: It's okay, but could you use it earlier in the evening?","Simge: Yes, of course. I'll wash my clothes before 8 pm.","Wilson: Thank you. I really appreciate it.","Simge: No problem. Thanks for telling me politely."];
-let step=0;const dlg=document.getElementById('dlg'),opts=document.getElementById('opts');
-[...lines].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(t===lines[step]){b.remove();const p=document.createElement('p');p.className='done';p.textContent=t;dlg.appendChild(p);step++;document.getElementById('msg1').textContent=step===lines.length?'🎉 Well done! Dialogue complete.':step+' / '+lines.length}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};opts.appendChild(b)});
-</script>
-<section class="slide"><p class="eyebrow">Watch</p><h2>At the restaurant</h2><p class="lead">Watch the video. What are the customers complaining about?</p><div style="position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube.com/embed/xrjELw1ZKe8" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div></section>
-<section class="slide"><p class="eyebrow">Check</p><h2>Video quiz</h2><p class="lead">Choose the correct answer.</p><div id="quiz"></div><p id="qmsg" style="font-weight:800;margin-top:14px"></p></section>
-<script>
-const qs=[["Why do customers complain in a restaurant?",["The food is cold or late","The music is too quiet","The chairs are new"],0],["What should a waiter say first?",["Calm down!","I'm very sorry about that.","It's not my fault."],1],["What can the waiter offer?",["A new dish","A free holiday","Nothing"],0],["How should you complain?",["Shout loudly","Politely and calmly","Say nothing and leave angry"],1]];
-let score=0,answered=0;const quiz=document.getElementById('quiz');
-qs.forEach((q,i)=>{const p=document.createElement('p');p.className='q';p.textContent=(i+1)+'. '+q[0];quiz.appendChild(p);q[1].forEach((a,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=()=>{if(b.disabled)return;[...quiz.querySelectorAll('button')].forEach(x=>{if(x.dataset.q==i)x.disabled=true});b.dataset.q=i;answered++;if(j===q[2]){b.style.background='#c8f2c8';score++}else b.style.background='#ffc9c9';document.getElementById('qmsg').textContent='Score: '+score+' / '+qs.length};b.dataset.q=i;quiz.appendChild(b)})});
-</script>
-<section class="slide"><p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Tap a card to see an example.</p><div class="goals" id="vocab"></div></section>
-<script>
-const words=[["bill","🧾","The paper that shows how much you pay.","Excuse me, can we have the bill, please?"],["chef","👨‍🍳","The person who cooks in a restaurant.","The chef is cooking your new dish now."],["dish","🍽️","Food prepared in a special way.","This dish is cold. Can you heat it?"],["undercooked","🥩","Not cooked enough.","My chicken is undercooked."],["patience","⏳","Waiting calmly.","Thank you for your patience."],["complain","🗣️","To say you are not happy about something.","I want to complain about the soup."]];
-const vb=document.getElementById('vocab');words.forEach(w=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="word">'+w[1]+' '+w[0]+'</div><p>'+w[2]+'</p><p class="ex" style="display:none">“'+w[3]+'”</p>';d.onclick=()=>{const e=d.querySelector('.ex');e.style.display=e.style.display==='none'?'block':'none'};vb.appendChild(d)});
-</script>
-<section class="slide"><p class="eyebrow">New language</p><h2>Apologising</h2><div class="goals">
-<div class="card"><b>🙏 Apologise</b><p>I'm very sorry about that.<br>I apologise for the delay.<br>Sorry, that's our mistake.</p></div>
-<div class="card"><b>✅ Accept an apology</b><p>That's okay.<br>No problem.<br>Thank you, I appreciate it.</p></div>
-<div class="card"><b>❌ Refuse politely</b><p>I'm sorry, but that's not good enough.<br>I understand, but I still need a new dish.</p></div>
-<div class="card"><b>🗣️ Complain politely</b><p>Excuse me, my food is cold.<br>I'm afraid there's a problem with my dish.<br>Could you help me, please?</p></div>
-</div></section>
-<section class="slide"><p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Tap the words in the correct order.</p><div id="unj"></div><p id="umsg" style="font-weight:800;margin-top:12px"></p></section>
-<script>
-const sents=[["Excuse","me,","my","soup","is","cold."],["I","am","very","sorry","about","that."],["Can","we","have","the","bill,","please?"],["Thank","you","for","your","patience."]];
-let si=0,wi=0;const unj=document.getElementById('unj'),umsg=document.getElementById('umsg');
-function showSent(){unj.innerHTML='';wi=0;const out=document.createElement('p');out.className='done';out.id='out';out.textContent='…';unj.appendChild(out);[...sents[si]].sort(()=>Math.random()-.5).forEach(w=>{const b=document.createElement('button');b.className='opt';b.style.display='inline-block';b.style.width='auto';b.style.margin='4px';b.textContent=w;b.onclick=()=>{if(w===sents[si][wi]){b.remove();wi++;out.textContent=sents[si].slice(0,wi).join(' ');if(wi===sents[si].length){si++;if(si<sents.length){umsg.textContent='✅ Correct! Next sentence…';setTimeout(showSent,900)}else umsg.textContent='🎉 Well done! All sentences complete.'}}else{b.style.background='#ffc9c9';setTimeout(()=>b.style.background='#fff',600)}};unj.appendChild(b)})}
-showSent();
-</script>
-</main>
-<nav><button class="btn btn-ghost" id="prev">← Back</button><div class="dots" id="dots"></div><button class="btn btn-primary" id="next">Next →</button></nav>
-<script>
-const slides=[...document.querySelectorAll('.slide')];let cur=0;const dots=document.getElementById('dots');
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>go(i);dots.appendChild(d)});
-function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';document.getElementById('prev').disabled=cur===0;document.getElementById('next').textContent=cur===slides.length-1?'Finish ✓':'Next →';window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});go(0);
-</script></body></html>
-</script><script>
-const seen=new Set();document.querySelectorAll('.card').forEach(c=>{const t=c.innerText.trim();if(seen.has(t))c.remove();else seen.add(t)});
-const st=document.createElement('style');st.textContent='body.dark{background:#0F1713;color:#EDF3EE}body.dark .card,body.dark .goal,body.dark .opt{background:#1B2820;color:#EDF3EE;border-color:#2E4236}body.dark .lead,body.dark .card p,body.dark .goal p{color:#A9BDB0}body.dark nav{background:rgba(15,23,19,.96);border-color:#2E4236}body.dark .btn-ghost{background:#1B2820;color:#EDF3EE;border-color:#2E4236}body.dark .done{background:#1E3A28;color:#CFF5DA}@media(max-width:600px){main{padding:16px 12px 100px}.badge{display:none}nav{padding:10px}}@media(min-width:1200px){main{max-width:1100px}}';document.head.appendChild(st);
-const bar2=document.querySelector('header');const wrap=document.createElement('div');wrap.style.display='flex';wrap.style.gap='8px';
-const dm=document.createElement('button');dm.textContent='🌙';dm.className='btn btn-ghost';dm.style.padding='6px 12px';
-const fs=document.createElement('button');fs.textContent='⛶';fs.className='btn btn-ghost';fs.style.padding='6px 12px';
-wrap.append(dm,fs);bar2.appendChild(wrap);
-if(localStorage.theme==='dark'){document.body.classList.add('dark');dm.textContent='☀️'}
-dm.onclick=()=>{const on=document.body.classList.toggle('dark');dm.textContent=on?'☀️':'🌙';localStorage.theme=on?'dark':'light'};
-fs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
-</script></body></html>
-<script>
-  <script>
-window.say=function(t){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)};
-document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(decodeURIComponent(b.dataset.say))});
-var S=document.querySelectorAll('.slide');
-function spk(t){return '<button class="btn btn-ghost" data-say="'+encodeURIComponent(t)+'">🔊</button>'}
-S[1].innerHTML='<p class="eyebrow">Practice 1</p><h2>Match up</h2><p class="lead">Match the complaint to the correct response.</p><div id="m1"></div><p id="mm" style="font-weight:800"></p>';
-var pairs=[["My soup is cold.","I'm sorry. I'll heat it up for you."],["The chicken is undercooked.","I apologise. I'll bring you a new dish."],["We have been waiting for 30 minutes.","I'm very sorry about the delay."],["This is not what I ordered.","Sorry about that. I'll change it right away."],["The bill is wrong.","Let me check it for you."]];
-var sel=null,done1=0,m1=document.getElementById('m1');
-pairs.forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent=p[0];b.onclick=function(){sel=p;document.getElementById('mm').textContent='Now choose the response'};m1.appendChild(b)});
-pairs.slice().sort(function(){return Math.random()-.5}).forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent='↳ '+p[1];b.onclick=function(){if(sel&&sel[1]===p[1]){b.style.background='#c8f2c8';b.disabled=true;done1++;sel=null;document.getElementById('mm').textContent=done1===5?'🎉 Well done! All matched.':done1+' / 5'}else{b.style.background='#ffc9c9';setTimeout(function(){b.style.background=''},600)}};m1.appendChild(b)});
-var tr=document.createElement('div');tr.innerHTML='<h3 style="margin:20px 0 10px">Transcript</h3>'+["Customer: Excuse me. Could I tell you something about my food?","Waiter: Of course. What's the problem?","Customer: My chicken pasta is cold and the chicken looks a little undercooked.","Waiter: I'm very sorry about that. That shouldn't happen. Let me take it back to the kitchen.","Customer: Thank you.","Waiter: Would you like the same dish again or something different?","Customer: The same dish is fine, but please make sure it's cooked well.","Waiter: No problem. I'll tell the chef. Thank you for your patience.","Customer: Thanks for helping.","Waiter: While you wait, can I offer you a free drink? Maybe a soft drink or some water?","Customer: A glass of water would be great. Thank you.","Waiter: Of course. I'll bring that right away.","Waiter: Here is your new chicken pasta. Could you check if it's okay now?","Customer: Yes, it's hot and tastes good now.","Waiter: Wonderful. We also removed it from your bill.","Customer: Oh, thank you very much.","Waiter: You're welcome. Enjoy the rest of your meal."].map(function(t){return '<p style="margin:8px 0;line-height:1.6">'+t+'</p>'}).join('');S[2].appendChild(tr);
-S[3].innerHTML='<p class="eyebrow">Check</p><h2>Questions</h2><p class="lead">Answer the questions about the video.</p><div id="qz"></div><p id="qm" style="font-weight:800"></p>';
-var qs=[["Why does the customer complain?",["The pasta is too spicy","The chicken pasta is cold and undercooked","The waiter is rude"],1],["What does the waiter offer while the customer waits?",["A free dessert","A free drink","A new table"],1],["What does the restaurant remove from the bill?",["The drinks","The chicken pasta","Everything"],1],["How does the customer feel at the end?",["Angry","Happy and satisfied","Still hungry"],1]];
-var sc=0,qz=document.getElementById('qz');
-qs.forEach(function(q,i){var p=document.createElement('p');p.className='q';p.textContent=(i+1)+'. '+q[0];qz.appendChild(p);q[1].forEach(function(a,j){var b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=function(){if(j===q[2]){b.style.background='#c8f2c8';sc++}else b.style.background='#ffc9c9';b.disabled=true;document.getElementById('qm').textContent='Score: '+sc+' / 4'};qz.appendChild(b)})});
-S[4].innerHTML='<p class="eyebrow">Vocabulary</p><h2>Key words</h2><p class="lead">Tap 🔊 to listen.</p><div class="goals" id="vc"></div>';
-[["customer","🧑","A person who buys food or services"],["waiter","🤵","A person who serves food in a restaurant"],["bill","🧾","A paper that shows how much you must pay"],["chef","👨‍🍳","A person who cooks in a restaurant"],["dish","🍽️","Food prepared in a particular way"],["undercooked","🍗","Not cooked enough"],["patience","⏳","The ability to wait calmly"],["remove","➖","To take something away"],["offer","🎁","To give something to someone"],["soft drink","🥤","A cold drink without alcohol"]].forEach(function(w){var d=document.createElement('div');d.className='card';d.innerHTML='<div style="font-size:44px">'+w[1]+'</div><div class="word">'+w[0]+' '+spk(w[0])+'</div><p>'+w[2]+'</p>';document.getElementById('vc').appendChild(d)});
-S[5].innerHTML='<p class="eyebrow">New language</p><h2>Useful phrases</h2><p class="lead">Tap 🔊 to listen and repeat.</p><div id="nl"></div>';
-[["Complaining politely",["Excuse me, could I tell you something about my food?","I'm afraid my food is cold.","Sorry, but this is not what I ordered."]],["Apologising",["I'm very sorry about that.","I apologise for the delay.","Sorry, that shouldn't happen."]],["Offering help",["Would you like the same dish again?","Can I offer you a free drink?","Let me check that for you."]],["Thanking",["Thank you for your patience.","Thanks for helping.","Thank you very much."]]].forEach(function(g){var d=document.createElement('div');d.className='card';d.style.margin='12px 0';d.innerHTML='<b>'+g[0]+'</b>'+g[1].map(function(p){return '<p>'+p+' '+spk(p)+'</p>'}).join('');document.getElementById('nl').appendChild(d)});
-S[6].innerHTML='<p class="eyebrow">Practice 3</p><h2>Unjumble the sentences</h2><p class="lead">Tap the words in the correct order.</p><div id="uj"></div><p id="um" style="font-weight:800"></p>';
-var ss=[["Excuse","me,","my","food","is","cold."],["I","am","very","sorry","about","that."],["Can","I","offer","you","a","free","drink?"],["Thank","you","for","your","patience."],["We","removed","it","from","your","bill."]];
-var si2=0,wi2=0;
-function show2(){var uj=document.getElementById('uj');uj.innerHTML='<p class="done" id="out2">…</p>';wi2=0;ss[si2].slice().sort(function(){return Math.random()-.5}).forEach(function(w){var b=document.createElement('button');b.className='opt';b.style.cssText='display:inline-block;width:auto;margin:4px';b.textContent=w;b.onclick=function(){if(w===ss[si2][wi2]){b.remove();wi2++;document.getElementById('out2').textContent=ss[si2].slice(0,wi2).join(' ');if(wi2===ss[si2].length){say(ss[si2].join(' '));si2++;if(si2<ss.length)setTimeout(show2,1100);else document.getElementById('um').textContent='🎉 Well done! All sentences complete.'}}else{b.style.background='#ffc9c9';setTimeout(function(){b.style.background=''},600)}};uj.appendChild(b)})}
-show2();
-</script>
+.goal,.card{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18
