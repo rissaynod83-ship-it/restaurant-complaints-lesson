@@ -33,4 +33,158 @@ body.dark nav{background:rgba(15,23,19,.96);border-color:#2E4236}
 .hero .lead{color:#DDEEE2}
 .pill{display:inline-block;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700;margin:8px 4px 0 0}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.goal,.card{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18
+.goal,.card{background:#fff;border:1px solid #E3E8E1;border-radius:20px;padding:18px}
+body.dark .goal,body.dark .card{background:#1B2820;border-color:#2E4236}
+.goal p,.card p{color:#5B6B62;font-size:15px;line-height:1.55;margin-top:6px}
+body.dark .goal p,body.dark .card p{color:#A9BDB0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:16px;font-family:inherit;cursor:pointer;color:#14201B}
+body.dark .opt{background:#1B2820;color:#EDF3EE;border-color:#2E4236}
+.done{background:#e8f7e8;padding:10px;border-radius:10px;margin:8px 0}
+body.dark .done{background:#1E3A28;color:#CFF5DA}
+.q{font-weight:800;margin:20px 0 6px}
+.word{font-size:20px;font-weight:800}
+.msg{font-weight:800;margin-top:14px}
+  <section class="slide">
+<p class="eyebrow">Check</p>
+<h2>Questions</h2>
+<p class="lead">Answer the questions about the video.</p>
+<div id="qz"></div>
+<p class="msg" id="qm"></p>
+</section>
+<section class="slide">
+<p class="eyebrow">Vocabulary</p>
+<h2>Key words</h2>
+<p class="lead">Tap 🔊 to listen.</p>
+<div class="goals" id="vc"></div>
+</section>
+<section class="slide">
+<p class="eyebrow">New language</p>
+<h2>Useful phrases</h2>
+<p class="lead">Tap 🔊 to listen and repeat.</p>
+<div id="nl"></div>
+</section>
+<section class="slide">
+<p class="eyebrow">Practice 3</p>
+<h2>Unjumble the sentences</h2>
+<p class="lead">Tap the words in the correct order.</p>
+<div id="uj"></div>
+<p class="msg" id="um"></p>
+</section>
+</main>
+<nav>
+<button class="btn btn-ghost" id="prev">← Back</button>
+<div class="dots" id="dots"></div>
+<button class="btn btn-primary" id="next">Next →</button>
+</nav>
+<script>
+function say(t){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(decodeURIComponent(b.dataset.say));});
+function spk(t){return '<button class="btn btn-ghost small" data-say="'+encodeURIComponent(t)+'">🔊</button>';}
+function shuffle(a){return a.slice().sort(function(){return Math.random()-.5});}
+var pairs=[
+["My soup is cold.","I'm sorry. I'll heat it up for you."],
+["The chicken is undercooked.","I apologise. I'll bring you a new dish."],
+["We have been waiting for 30 minutes.","I'm very sorry about the delay."],
+["This is not what I ordered.","Sorry about that. I'll change it right away."],
+["The bill is wrong.","Let me check it for you."]];
+var sel=null,done1=0,m1=document.getElementById('m1');
+pairs.forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent=p[0];b.onclick=function(){sel=p;document.getElementById('mm').textContent='Now choose the response 👇';};m1.appendChild(b);});
+shuffle(pairs).forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent='↳ '+p[1];b.onclick=function(){if(sel&&sel[1]===p[1]){b.style.background='#c8f2c8';b.disabled=true;done1++;sel=null;document.getElementById('mm').textContent=done1===5?'🎉 Well done! All matched.':done1+' / 5';}else{b.style.background='#ffc9c9';setTimeout(function(){b.style.background='';},600);}};m1.appendChild(b);});
+var lines=[
+"Customer: Excuse me. Could I tell you something about my food?",
+"Waiter: Of course. What's the problem?",
+"Customer: My chicken pasta is cold and the chicken looks a little undercooked.",
+"Waiter: I'm very sorry about that. That shouldn't happen. Let me take it back to the kitchen.",
+"Customer: Thank you.",
+"Waiter: Would you like the same dish again or something different?",
+"Customer: The same dish is fine, but please make sure it's cooked well.",
+"Waiter: No problem. I'll tell the chef. Thank you for your patience.",
+"Customer: Thanks for helping.",
+"Waiter: While you wait, can I offer you a free drink? Maybe a soft drink or some water?",
+"Customer: A glass of water would be great. Thank you.",
+"Waiter: Of course. I'll bring that right away.",
+"Waiter: Here is your new chicken pasta. Could you check if it's okay now?",
+"Customer: Yes, it's hot and tastes good now.",
+"Waiter: Wonderful. We also removed it from your bill.",
+"Customer: Oh, thank you very much.",
+"Waiter: You're welcome. Enjoy the rest of your meal."];
+document.getElementById('tr').innerHTML='<h3 style="margin:20px 0 10px">Transcript</h3>'+lines.map(function(t){return '<p>'+t+'</p>';}).join('');
+var questions=[
+["Why does the customer complain?",["The pasta is too spicy","The chicken pasta is cold and undercooked","The waiter is rude"],1],
+["What does the waiter offer while the customer waits?",["A free dessert","A free drink","A new table"],1],
+["What does the restaurant remove from the bill?",["The drinks","The chicken pasta","Everything"],1],
+["How does the customer feel at the end?",["Angry","Happy and satisfied","Still hungry"],1]];
+var score=0,qz=document.getElementById('qz');
+questions.forEach(function(q,i){var p=document.createElement('p');p.className='q';p.textContent=(i+1)+'. '+q[0];qz.appendChild(p);q[1].forEach(function(a,j){var b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=function(){if(j===q[2]){b.style.background='#c8f2c8';score++;}else{b.style.background='#ffc9c9';}b.disabled=true;document.getElementById('qm').textContent='Score: '+score+' / 4';};qz.appendChild(b);});});
+                                <section class="slide">
+<p class="eyebrow">Check</p>
+<h2>Questions</h2>
+<p class="lead">Answer the questions about the video.</p>
+<div id="qz"></div>
+<p class="msg" id="qm"></p>
+</section>
+<section class="slide">
+<p class="eyebrow">Vocabulary</p>
+<h2>Key words</h2>
+<p class="lead">Tap 🔊 to listen.</p>
+<div class="goals" id="vc"></div>
+</section>
+<section class="slide">
+<p class="eyebrow">New language</p>
+<h2>Useful phrases</h2>
+<p class="lead">Tap 🔊 to listen and repeat.</p>
+<div id="nl"></div>
+</section>
+<section class="slide">
+<p class="eyebrow">Practice 3</p>
+<h2>Unjumble the sentences</h2>
+<p class="lead">Tap the words in the correct order.</p>
+<div id="uj"></div>
+<p class="msg" id="um"></p>
+</section>
+</main>
+<nav>
+<button class="btn btn-ghost" id="prev">← Back</button>
+<div class="dots" id="dots"></div>
+<button class="btn btn-primary" id="next">Next →</button>
+</nav>
+<script>
+function say(t){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(decodeURIComponent(b.dataset.say));});
+function spk(t){return '<button class="btn btn-ghost small" data-say="'+encodeURIComponent(t)+'">🔊</button>';}
+function shuffle(a){return a.slice().sort(function(){return Math.random()-.5});}
+var pairs=[
+["My soup is cold.","I'm sorry. I'll heat it up for you."],
+["The chicken is undercooked.","I apologise. I'll bring you a new dish."],
+["We have been waiting for 30 minutes.","I'm very sorry about the delay."],
+["This is not what I ordered.","Sorry about that. I'll change it right away."],
+["The bill is wrong.","Let me check it for you."]];
+var sel=null,done1=0,m1=document.getElementById('m1');
+pairs.forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent=p[0];b.onclick=function(){sel=p;document.getElementById('mm').textContent='Now choose the response 👇';};m1.appendChild(b);});
+shuffle(pairs).forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent='↳ '+p[1];b.onclick=function(){if(sel&&sel[1]===p[1]){b.style.background='#c8f2c8';b.disabled=true;done1++;sel=null;document.getElementById('mm').textContent=done1===5?'🎉 Well done! All matched.':done1+' / 5';}else{b.style.background='#ffc9c9';setTimeout(function(){b.style.background='';},600);}};m1.appendChild(b);});
+var lines=[
+"Customer: Excuse me. Could I tell you something about my food?",
+"Waiter: Of course. What's the problem?",
+"Customer: My chicken pasta is cold and the chicken looks a little undercooked.",
+"Waiter: I'm very sorry about that. That shouldn't happen. Let me take it back to the kitchen.",
+"Customer: Thank you.",
+"Waiter: Would you like the same dish again or something different?",
+"Customer: The same dish is fine, but please make sure it's cooked well.",
+"Waiter: No problem. I'll tell the chef. Thank you for your patience.",
+"Customer: Thanks for helping.",
+"Waiter: While you wait, can I offer you a free drink? Maybe a soft drink or some water?",
+"Customer: A glass of water would be great. Thank you.",
+"Waiter: Of course. I'll bring that right away.",
+"Waiter: Here is your new chicken pasta. Could you check if it's okay now?",
+"Customer: Yes, it's hot and tastes good now.",
+"Waiter: Wonderful. We also removed it from your bill.",
+"Customer: Oh, thank you very much.",
+"Waiter: You're welcome. Enjoy the rest of your meal."];
+document.getElementById('tr').innerHTML='<h3 style="margin:20px 0 10px">Transcript</h3>'+lines.map(function(t){return '<p>'+t+'</p>';}).join('');
+var questions=[
+["Why does the customer complain?",["The pasta is too spicy","The chicken pasta is cold and undercooked","The waiter is rude"],1],
+["What does the waiter offer while the customer waits?",["A free dessert","A free drink","A new table"],1],
+["What does the restaurant remove from the bill?",["The drinks","The chicken pasta","Everything"],1],
+["How does the customer feel at the end?",["Angry","Happy and satisfied","Still hungry"],1]];
+var score=0,qz=document.getElementById('qz');
+questions.forEach(function(q,i){var p=document.createElement('p');p.className='q';p.textContent=(i+1)+'. '+q[0];qz.appendChild(p);q[1].forEach(function(a,j){var b=document.createElement('button');b.className='opt';b.textContent=a;b.onclick=function(){if(j===q[2]){b.style.background='#c8f2c8';score++;}else{b.style.background='#ffc9c9';}b.disabled=true;document.getElementById('qm').textContent='Score: '+score+' / 4';};qz.appendChild(b);});});
